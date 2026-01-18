@@ -1,0 +1,44 @@
+import math
+
+students = [
+    {"name": "ali ", "marks": 78},
+    {"name": "sara", "marks": 85},
+    {"name": "ahmed", "marks": -10},
+    {"name": "ali", "marks": 90},
+    {"name": "zara", "marks": None}
+]
+
+clean_marks = []
+student_names = []
+
+for s in students:
+    name = s["name"].strip().title()
+    marks = s["marks"]
+
+    if marks is not None and marks >= 0:
+        clean_marks.append(marks)
+        student_names.append(name)
+
+unique_students = set(student_names)
+
+clean_marks.sort()
+highest = max(clean_marks)
+lowest = min(clean_marks)
+average = sum(clean_marks) / len(clean_marks)
+
+rounded_avg = math.floor(average)
+
+if average >= 80:
+    performance = "Excellent"
+elif average >= 60:
+    performance = "Good"
+else:
+    performance = "Needs Improvement"
+
+print("Unique Students:", unique_students)
+print("Clean Marks:", clean_marks)
+print("Highest Marks:", highest)
+print("Lowest Marks:", lowest)
+print("Average Marks:", round(average, 2))
+print("Rounded Average:", rounded_avg)
+print("Class Performance:", performance)
